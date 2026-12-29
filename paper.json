@@ -20,5 +20,7 @@
       "url": "https://arxiv.org/pdf/2404.17509#page=44"
     }
   ],
-  "scope": "[Cao et al., STOC 2024, unnumbered question between Theorems 1 and 2](https://arxiv.org/pdf/2404.17509#page=4). The manuscript proves OPT ≤ (399/200) SDP for minimum disagreements on every unweighted complete signed graph. The SDP uses nonnegative unit-vector inner products and triangle inequalities. Lean checks the local-to-global reduction, not the whole theorem."
+  "scope": "[Cao et al., STOC 2024, unnumbered question between Theorems 1 and 2](https://arxiv.org/pdf/2404.17509#page=4). The manuscript proves OPT ≤ (399/200) SDP for minimum disagreements on every unweighted complete signed graph. The SDP uses nonnegative unit-vector inner products and triangle inequalities. Lean checks the local-to-global reduction, not the whole theorem.",
+  "doi": "10.5281/zenodo.25738265",
+  "zenodoDoi": "10.5281/zenodo.25738265"
 }
