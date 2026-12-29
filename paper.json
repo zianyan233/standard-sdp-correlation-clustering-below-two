@@ -1,0 +1,24 @@
+{
+  "title": "A gap below two for the standard SDP for correlation clustering",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 with local Mathlib: Key.lean, 16 standard-axiom checks. Pivot.standardReduction takes amplitude bounds, endpoint inequalities and finite subset moment laws as inputs. The paper constructs the Gaussian law. Two integer Bernstein implementations verify the scalar lemma over closed boxes, not sampled lengths. Run sh verify.sh in the supplied environment.",
+  "problemSources": [
+    {
+      "label": "Cao, Cohen-Addad, Lee, Li, Newman and Vogl, STOC 2024, pp. 1605–1616, unnumbered question between Theorems 1 and 2",
+      "url": "https://doi.org/10.1145/3618260.3649749"
+    },
+    {
+      "label": "Author full version, p. 4 and Appendix A, pp. 44–45",
+      "url": "https://arxiv.org/pdf/2404.17509#page=44"
+    }
+  ],
+  "scope": "[Cao et al., STOC 2024, unnumbered question between Theorems 1 and 2](https://arxiv.org/pdf/2404.17509#page=4). The manuscript proves OPT ≤ (399/200) SDP for minimum disagreements on every unweighted complete signed graph. The SDP uses nonnegative unit-vector inner products and triangle inequalities. Lean checks the local-to-global reduction, not the whole theorem."
+}

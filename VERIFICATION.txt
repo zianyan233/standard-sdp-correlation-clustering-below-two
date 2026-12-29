@@ -1,0 +1,32 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Pivot.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.splitStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.cycleSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.existsStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.bound399' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.standardReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+depth: outside, direct, multiplier, split
+0 [4038, 7322, 117, 3]
+1 [0, 18, 6, 0]
+PASS
+ordered root counts: [23256, 40090, 642, 12]
+PASS
+TeX rule and executable appendix match check.py
+42 signed knots: budget, admission, amplitude and padding PASS
+full unit negative base: 45479/19531250 zero positive base: 74127247/2500000000
+independent unit negative base: -7819/800000 zero positive base: -171851/4000000
+no-square unit negative base: -131654313/2500000000 zero positive base: 243277061/1250000000
+K_6,6 half-length crossing / unit within: Gram quadratic form -24
+Four-leaf star: optimum 3 feasible SDP cost 2
+exit=0

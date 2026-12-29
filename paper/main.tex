@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\sdp}{\mathrm{SDP}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\title{A gap below two for the standard SDP\\for correlation clustering}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+For minimum disagreements on unweighted complete signed graphs we
+bound the integrality gap of the unit-vector SDP with triangle inequalities
+by $399/200$. This answers a question of Cao, Cohen-Addad, Lee, Li,
+Newman and Vogl (STOC 2024). At each pivot we project the vectors
+off the pivot direction. Their residual inner products play two roles:
+they control correlations of admission decisions, and they give a
+signed correction whose sum is a squared norm. A small piecewise linear
+rule then suffices. We give the full integer certificate for the local
+inequality, including its extension from boxes to continuous lengths.
+\end{abstract}
+
+\section{The relaxation and the answer}
+Each unordered pair of distinct vertices in a finite set $V$ is
+labelled $+$ or $-$. A partition pays one for each separated positive
+pair and each unseparated negative pair. Write $\opt$ for the minimum.
+For $n=|V|$, consider exactly the following relaxation:
+\begin{equation}\label{eq:sdp}
+\begin{aligned}
+\sdp&=\min B(x), &B(x)&=\sum_{ij\in E^+}x_{ij}+\sum_{ij\in E^-}(1-x_{ij}),\\
+v_i&\in\R^n,\quad \|v_i\|=1, &
+x_{ij}&=1-\ip{v_i}{v_j}\in[0,1],\\
+&& x_{ij}&\le x_{ik}+x_{jk}\qquad(i,j,k\in V).
+\end{aligned}
+\end{equation}
+A different basis vector for each part realizes any partition.
+The question in \cite{cao}, between Theorems 1 and 2, is whether
+this SDP for \emph{minimization} has gap strictly below two; see also
+\cite[p.~4 and Appendix A]{full}. The standard LP rounding of
+\cite{cmsy} gives $2.06$ without the vector constraint. A better
+approximation relative to the cluster LP does not suffice: its
+fractional clusters impose more structure than a Gram representation.
+In particular the cluster LP and sign SDP results of \cite{ak} concern
+different benchmarks.
+
+\begin{theorem}\label{thm:main}
+For every feasible solution of \eqref{eq:sdp} there is a partition
+of cost at most $\alpha B(x)$, where $\alpha=399/200=1.995$.
+The randomized rounding below achieves this bound in expectation.
+\end{theorem}
+
+Thus $\opt\le\alpha\sdp$, including the zero case. The lower bound
+$3/2$ from \cite[Lemma 58]{full} remains relevant: take four leaves
+with orthonormal vectors, and the center at half their sum. Only
+the spokes are positive. The displayed solution costs two and obeys
+the triangles; grouping $m$ leaves with the center costs at least
+$4-m+\binom m2$, with minimum three attainable. We do not determine
+the exact gap.
+
+\section{A pivot and two uses of its residuals}
+Extend the graph by positive loops of length zero. An edge $a$
+has length $x_a$, price $d_a=x_a$ on positives and $d_a=1-x_a$
+on negatives, and budget $h_a=\alpha d_a$. Associate with it three
+numbers $p_a,t_a,w_a$. The first is the admission probability;
+$t_a$ controls the random perturbation; $w_a$ is used only in the proof.
+
+On negative edges use $p=.99(1-x)$ and $t=w=0$. On positives use
+the following knots, with all entries after column 11 continued by zero:
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8&9&10&11\\ \hline
+ 1000p&1000&1000&1000&1000&997&964&895&789&646&467&252&0\\
+ 1000w&0&0&109&328&545&738&881&949&919&767&469&0
+\end{array}
+\]
+At $x=i/20$ set $t=(11/10)\min(p,1-p)$ on positive edges.
+Interpolate \emph{each of the three rows}, including $t$, linearly
+between knots. In particular $0\le t\le(11/10)\min(p,1-p)$ everywhere,
+by the two linear bounds. All decimals are exact rationals.
+
+From the remaining vertices $U$, choose a uniformly random pivot $i$.
+Write $a=ij$, $b=ik$, $c=jk$ and
+\begin{align}
+ u_j&=v_j-(1-x_a)v_i,\nonumber\\
+ g(a,b;c)&=1-x_c-(1-x_a)(1-x_b)=\ip{u_j}{u_k}.\label{eq:g}
+\end{align}
+For $t_a>0$, put $\lambda=11/10$ and form
+\[
+ y_j=\lambda u_j\oplus\sqrt{1-\lambda^2\|u_j\|^2}\,e_j,
+\]
+where the $e_j$ are new orthonormal directions. This is well defined:
+$x_a\le 11/20$ and
+$\lambda^2\|u_j\|^2\le (121/100)(1-(9/20)^2)=38599/40000<1$.
+Draw one standard Gaussian vector $G$ in the enlarged space.
+Conditionally independently for all vertices put $j$ in the new part
+with probability
+\[
+ p_a+(t_a/\lambda)\operatorname{sign}\ip{G}{y_j}
+\]
+if $t_a>0$, and with probability $p_a$ otherwise. These probabilities
+are in $[0,1]$, and the pivot always joins. Remove this part and
+repeat with fresh randomness.
+
+\begin{lemma}\label{lem:joint}
+For $j\ne k$ the probability, conditional on the pivot, that both
+join has the form
+\[
+ J(a,b;c;r)=p_a p_b+r t_a t_b g(a,b;c),\qquad 63/100\le r\le1.
+\]
+\end{lemma}
+\begin{proof}
+Each marginal is $p$ by symmetry. If either amplitude vanishes,
+the product suffices. Otherwise the two padded directions have
+inner product $\rho=\lambda^2 g(a,b;c)$ since $j\ne k$. The
+probability of different signs is $\arccos(\rho)/\pi$: in the
+plane of the two directions the Gaussian angle is uniform, and two
+sectors of angle $\arccos(\rho)$ separate them. The collinear cases
+follow directly. Thus the sign product has mean
+$2\arcsin(\rho)/\pi$. Multiply the conditional probabilities and
+average. For $\rho\ne0$ the coefficient is
+$2\arcsin(\rho)/(\pi\rho)$, between $2/\pi>.63$ and $1$ by oddness,
+the tangent at zero and the chord on $[0,1]$. At zero take $.63$.
+\end{proof}
+
+\paragraph{Why correlate?}
+The analysis will subtract $w_aw_b g(a,b;c)$ from the expected
+budget surplus at pivot $i$. For perspective, try independent
+admissions, even with factor two. Take two positive legs of length
+$1/2$ with common parameters $p,w$ and a negative base of length one.
+The sum over pivots after subtraction is $-p^2+w^2/4$. With a
+positive base of length zero it is $2p^2-3w^2/4$. Here we use the
+same endpoint rules as above. For $p>0$ these tests are incompatible.
+The residual inner product is negative in the first test and positive
+in the second, precisely the two directions in which the joint
+probability should move.
+
+\section{From a scalar inequality to a partition}
+When a pivot removes at least one endpoint of $c$, its cost is
+decided. Given marginals $p,q$ and joint probability $J$, the
+expected budget removed less the expected cost on this edge is
+\[
+ L_c(p,q,J)=h_c(p+q-J)-
+ \begin{cases}p+q-2J&c\text{ positive},\\J&c\text{ negative}.\end{cases}
+\]
+For lengths and signs of three edges, put
+\[
+ F(a,b;c;r)=L_c(p_a,p_b,J(a,b;c;r))-w_aw_b g(a,b;c).
+\]
+The following is the only computer-assisted inequality.
+
+\begin{lemma}\label{lem:box}
+For every choice of signs, lengths in $[0,1]$ satisfying all
+three triangle inequalities, and $r,s,t'\in[.63,1]$ independently,
+\begin{equation}\label{eq:tri}
+ F(a,b;c;r)+F(c,a;b;s)+F(b,c;a;t')\ge0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Lemma~\ref{lem:box}]
+Let $M(i,j,k)$ be the actual expected budget surplus on $jk$
+conditional on choosing pivot $i$ in a fixed $U$. For $j\ne k$,
+Lemma~\ref{lem:joint} gives
+\[
+ M(i,j,k)-w_aw_b g(a,b;c)=F(a,b;c;r).
+\]
+This includes $i=j$ or $i=k$. When $j=k$, the actual joint
+probability is $p_a$, not the formula for two different vertices.
+Use $r=.63$ in the formula: since $g(a,a;c)\le1$ and
+$t_a^2\le(121/100)p_a(1-p_a)$, the artificial joint probability
+is at most $p_a$. The loop has zero budget and is positive, so its
+artificial surplus is nonpositive, and the actual one is zero.
+Consequently the equality above becomes $\ge$ in this case.
+
+Sum the cyclic inequality over \emph{all ordered triples} in $U^3$.
+Each of the three cyclic positions gives the same sum after relabelling.
+It follows that
+\[
+ \sum_{i,j,k\in U} M(i,j,k)
+ \ \ge\ \sum_{i\in U}\left\|\sum_{j\in U}w_{ij}
+       \big(v_j-(1-x_{ij})v_i\big)\right\|^2 \ \ge\ 0.
+\]
+The diagonal terms are essential for this square. Dividing by
+$2|U|$ for $U\ne\varnothing$ accounts for ordered pairs and the
+uniform pivot. Hence the expected cost decided now is at most
+the expected budget removed. This holds conditional on every
+history. Each step removes the pivot, and every unordered edge is
+decided once. Summing gives the claimed expectation, and some
+partition attains at most the expectation.
+\end{proof}
+
+\paragraph{Model and scope.}
+The gap statement is unconditional and concerns finite graphs.
+Given the vectors and signs, the procedure uses $O(n^3)$ operations
+and $O(n^2)$ space on a real RAM with square root, comparisons and
+independent standard normal and uniform draws at unit cost.
+Indeed, all inner products and padded Gaussian projections for one
+pivot take $O(n^2)$ operations, and there are at most $n$ pivots.
+This count excludes finding an SDP solution. We assert neither an
+exact finite-bit SDP solver nor an exact finite-bit Gaussian sampler.
+No assumption on the optimum, input distribution, or rank beyond
+\eqref{eq:sdp} is used. The proof does not apply as stated to
+arbitrary pair weights or missing edges.
+
+\section{An exact certificate on closed boxes}
+\begin{proof}[Proof of Lemma~\ref{lem:box}]
+Write $\sigma_c=1$ for a negative edge and zero otherwise. Put
+$\ell_c=h_c-(1-\sigma_c)$, $k_c=2-3\sigma_c-h_c$.
+Expanding gives
+\begin{equation}\label{eq:poly}
+ F=\ell_c(p_a+p_b)+k_c p_ap_b
+       -w_aw_b g(a,b;c)+r k_c t_a t_b g(a,b;c).
+\end{equation}
+Each parameter $r,s,t'$ need only be checked at its endpoints
+by separate affinity. Split each length into the twenty closed
+intervals $[i/20,(i+1)/20]$. On a product of three signed intervals
+the expression has degree at most two in each variable, including
+the last term: $k_c$ and $1-x_c$ are both affine in $x_c$.
+
+Use the tensor product of $(1-u)^2,2u(1-u),u^2$ in the three
+local coordinates $u\in[0,1]$. These basis functions are nonnegative
+and sum to one. Here are explicit instructions for obtaining each
+of the $27$ coefficients without any polynomial library.
+For each axis select the left-left, left-right or right-right pair
+of endpoints $(A,B)$. For an affine factor $f$, write
+$[f]=(f(A)+f(B))/2$. For two affine factors on that same axis put
+\[
+ [f h]=(f(A)h(B)+f(B)h(A))/2.
+\]
+The rule follows by multiplying the two linear interpolants and
+collecting the middle term. Multiply brackets on different axes.
+For example the coefficient of $k_ct_at_b g$ is
+\[
+ [k_c(1-x_c)][t_a][t_b] -
+ [k_c][t_a(1-x_a)][t_b(1-x_b)].
+\]
+For each of the three summands in \eqref{eq:tri}, take the lesser
+of its two endpoint coefficients, then sum the three minima to get
+$C$. The resulting array bounds the coefficients from below
+simultaneously for all parameter choices. It need not itself be
+the array for any one choice.
+
+A box is discarded only if a lower length exceeds the sum of the
+other two upper lengths. If every $C\ge0$, accept directly.
+Otherwise try each triangle slack $d=x_b+x_c-x_a$ and its rotations.
+Let $D_d$ be its coefficient at the same index, obtained by averaging
+each length on its selected pair. Seek a single $\mu\ge0$ such that
+\begin{equation}\label{eq:mult}
+ C-\mu D_d\ge0 \qquad\text{at every index in the box}.
+\end{equation}
+For a negative $C$ we must have $D_d<0$; take the maximum of
+$C/D_d$ over these rows, then test all rows. If the test passes,
+the polynomial is at least $\mu d$, hence nonnegative on the feasible
+part of the box. This uses no triangle assumption at the individual
+coefficient locations. If no slack works, halve all three intervals
+and test all eight children.
+
+Here is the finite calculation, with its complete code in the
+appendix. Permutation symmetry permits triples with replacement from
+the 40 signed intervals since $F$ is symmetric in its two legs and
+the three parameters have identical independent ranges.
+\[
+\begin{array}{c|rrrr}
+ &\text{outside}&\text{direct}&\text{multiplier}&\text{split}\\\hline
+ \text{root}&4038&7322&117&3\\
+ \text{children}&0&18&6&0
+\end{array}
+\]
+The root count is $\binom{42}3=11480$. With positive intervals
+numbered $0$ to $19$ and negative ones $20$ to $39$, only
+$(0,8,8),(0,9,9),(9,10,39)$ split. Thus the tests cover the full
+domain including all boundary faces.
+
+For the integer scaling in the appendix, $D=40000$, $H=200D$.
+Knot values $x,p,t,w$ use denominator $D$ and $\ell,k$ use $H$;
+all halves are exact. The function \texttt{pair} returns sums
+instead of averages and cross-products instead of half cross-products.
+In \texttt{one}, the first two terms of \eqref{eq:poly} are scaled by
+$8HD^2$ in \texttt{base}, the expression $w_aw_b g$ by
+$8D^4$ in \texttt{tax}, and $k_ct_at_b g$ by $8HD^4$ in
+\texttt{corr}. Thus $C$ is scaled by $800HD^4$, and slack coefficients
+by $2D$. The common change of units merely rescales $\mu$.
+All comparisons are integer comparisons, with no tolerance.
+\end{proof}
+
+\section{Checks and proof boundary}
+A second implementation, \texttt{crosscheck.py}, starts with the
+probabilities of exactly one and both endpoints joining. It evaluates
+each endpoint polynomial at the $3^3$ combinations of left, middle
+and right positions. On each axis the middle coefficient is
+$2f(1/2)-(f(0)+f(1))/2$. This gives an independent route to the
+coefficients. For all $40^3$ ordered root boxes the counts in the
+same order are $23256,40090,642,12$, with no further splits after
+one subdivision. Neither implementation samples the length domain
+as a substitute for interpolation.
+
+The accompanying Lean file \texttt{Key.lean} proves the reduction
+\texttt{Pivot.standardReduction} for a finite complete signed graph,
+counting both orientations. It verifies endpoint interpolation,
+the conditional moment calculation, the loop inequality, the
+Gram square, cyclic summation and recursive construction of a
+partition by choosing a part with nonnegative surplus. It takes
+as inputs the amplitude bounds, the scalar endpoint certificate
+and a family of finite subset laws with the required moments.
+The table check and Gaussian construction are proved here, not
+in Lean. The formal conclusion is existential; the expectation
+statement uses the argument above.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cao} N. Cao, V. Cohen-Addad, E. Lee, S. Li, A. Newman and
+L. Vogl. \href{https://doi.org/10.1145/3618260.3649749}{Understanding
+the Cluster Linear Program for Correlation Clustering}.
+STOC 2024, 1605--1616. \href{https://tcs.nju.edu.cn/shili/papers/CCbelow1.5-STOC2024.pdf}{Author copy}, introduction, unnumbered question.
+\bibitem{full} N. Cao et al. Understanding the Cluster LP for
+Correlation Clustering. \href{https://arxiv.org/pdf/2404.17509}{arXiv:2404.17509},
+version dated November 3, 2025, pp.~4, 44--45.
+\bibitem{cmsy} S. Chawla, K. Makarychev, T. Schramm and G. Yaroslavtsev.
+\href{https://arxiv.org/abs/1412.0681}{Near Optimal LP Rounding Algorithm
+for Correlation Clustering on Complete and Complete $k$-partite Graphs}.
+STOC 2015.
+\bibitem{ak} S. Azizeddin and E. Kipouridis. Correlation Clustering
+Beyond the Integrality Gap of the Cluster LP.
+\href{https://arxiv.org/abs/2612.40007}{arXiv:2612.40007}, 2026.
+\end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\section{Reproducible certificate}
+Python 3, arbitrary precision integers. Run with assertions enabled.
+\begingroup
+\fontsize{10}{11.3}\selectfont
+\begin{verbatim}
+"""Integer Bernstein certificate. Run with python3 -B check.py (no packages)."""
+from itertools import combinations_with_replacement, product
+from functools import lru_cache
+P=[1000,1000,1000,1000,997,964,895,789,646,467,252,0]
+W=[0,0,109,328,545,738,881,949,919,767,469,0]
+DEPTH=1
+D=20000 << DEPTH
+H=200*D
+def knot(s,i):
+    x=i*D//20
+    p=99*(D-x)//100 if s else P[min(i,11)]*(D//1000)
+    t=0 if s else 11*min(p,D-p)//10
+    w=0 if s else W[min(i,11)]*(D//1000)
+    h=399*(D-x if s else x)
+    return x,p,t,w,h-(1-s)*H, (2-3*s)*H-h
+
+def half(a,b):
+    assert all((u+v)%2==0 for u,v in zip(a,b))
+    return tuple((u+v)//2 for u,v in zip(a,b))
+
+# Twice each mean; bars are polarized (1-x)*variable.
+def pair(a,b):
+    x,p,t,w,l,k=a
+    y,q,u,v,m,h=b
+    return (x+y,p+q,t+u,w+v,l+m,k+h,
+            (D-x)*u+(D-y)*t,(D-x)*v+(D-y)*w,(D-x)*h+(D-y)*k)
+
+def one(a,b,c):
+    _,p,t,w,_,_,tb,wb,_=a
+    _,q,u,v,_,_,ub,vb,_=b
+    z,_,_,_,l,k,_,_,kb=c
+    base=2*D*l*(p+q)+k*p*q
+    tax=D*(2*D-z)*w*v-2*wb*vb
+    corr=D*kb*t*u-k*tb*ub
+    return 100*(D*D*base-H*tax)+min(63*corr,100*corr)
+
+@lru_cache(None)
+def coeffs(ab):
+    a,b=ab
+    return pair(a,a),pair(a,b),pair(b,b)
+def split(ab):
+    a,b=ab
+    m=half(a,b)
+    return ((a,m),(m,b))
+\end{verbatim}
+\newpage
+\noindent Certificate (continued).
+\begin{verbatim}
+
+def certify(box):
+    # triangle constraints (one distinct opposite side per row)
+    for i in range(3):
+        if box[i][0][0]>box[i-2][1][0]+box[i-1][1][0]:return 0
+    rows=[]
+    for a,b,c in product(*map(coeffs,box)):
+        f=one(a,b,c)+one(b,c,a)+one(c,a,b)
+        x,y,z=a[0],b[0],c[0]
+        rows.append((f,y+z-x,z+x-y,x+y-z))
+    if all(row[0]>=0 for row in rows):return 1
+    for i in (1,2,3):
+        num,den=0,1
+        for r in rows:
+            if r[0]<0:
+                if r[i]>=0:break
+                if (-r[0])*den>num*(-r[i]):num,den=-r[0],-r[i]
+        else:
+            if all(r[0]*den>=r[i]*num for r in rows):return 2
+    return 3
+
+counts=[[0]*4 for _ in range(DEPTH+1)]
+def visit(box,d):
+    mode=certify(box)
+    counts[d][mode]+=1
+    if mode==3:
+        if d==DEPTH:
+            print("FAILED",box)
+            raise SystemExit(1)
+        for sub in product(*map(split,box)):visit(sub,d+1)
+if __name__=='__main__':
+    assert __debug__
+    bins=[(knot(s,i),knot(s,i+1)) for s in (0,1) for i in range(20)]
+    for box in combinations_with_replacement(bins,3):visit(box,0)
+    print('depth: outside, direct, multiplier, split')
+    for i,row in enumerate(counts):
+        if sum(row):print(i,row)
+    print('PASS')
+\end{verbatim}
+\endgroup
+\end{document}
